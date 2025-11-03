@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Grocery Store{% endblock %}
+
+{% block content %}
+    <section class="hero" style="background-image: url('https://images.unsplash.com/photo-1516684669134-de6b7f6b6c4b?auto=format&fit=crop&w=1600&q=80')">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2>Fresh groceries, delivered to your door</h2>
+            <p>Daily essentials, fruits, vegetables and more — fresh and carefully selected.</p>
+            <p><a class="btn" href="{% url 'grocery_list' %}">Shop Groceries</a></p>
+        </div>
+    </section>
+
+    <!-- Featured products removed as requested -->
+{% endblock %}

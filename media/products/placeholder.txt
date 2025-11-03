@@ -1,0 +1,1 @@
+Replace these placeholder files with real images (chair.png, bag.png, watch.png) in the media/products/ directory.

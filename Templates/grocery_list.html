@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Groceries - Grocery Store{% endblock %}
+
+{% block content %}
+    <section class="card">
+        <h2>Groceries</h2>
+        <div class="grid" style="margin-top:12px">
+            {% for g in groceries %}
+            <div class="card">
+                {# Prefer the grocery's own image; otherwise use a related product's image if available #}
+                {% if g.image %}
+                    <img class="product-thumb" src="{{ g.image.url }}" alt="{{ g.name }}">
+                {% else %}
+                    {% with first_prod=g.products.first %}
+                        {% if first_prod and first_prod.image %}
+                            <img class="product-thumb" src="{{ first_prod.image.url }}" alt="{{ g.name }}">
+                        {% else %}
+                            {% with name_lower=g.name|lower %}
+                                {% if 'apple' in name_lower %}
+                                    <img class="product-thumb" src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&w=800&q=60" alt="{{ g.name }}">
+                                {% elif 'banana' in name_lower %}
+                                    <img class="product-thumb" src="https://images.unsplash.com/photo-1574226516831-e24e6f7a41d4?auto=format&fit=crop&w=800&q=60" alt="{{ g.name }}">
+                                {% elif 'bread' in name_lower or 'bakery' in name_lower %}
+                                    <img class="product-thumb" src="https://images.unsplash.com/photo-1546549034-6b16f8b6f3cc?auto=format&fit=crop&w=800&q=60" alt="{{ g.name }}">
+                                {% elif 'milk' in name_lower or 'dairy' in name_lower %}
+                                    <img class="product-thumb" src="https://images.unsplash.com/photo-1580910051070-2a1b1b2d4f6e?auto=format&fit=crop&w=800&q=60" alt="{{ g.name }}">
+                                {% elif 'egg' in name_lower %}
+                                    <img class="product-thumb" src="https://images.unsplash.com/photo-1518849064286-7e9f3c9ebf6b?auto=format&fit=crop&w=800&q=60" alt="{{ g.name }}">
+                                {% elif 'rice' in name_lower or 'grain' in name_lower %}
+                                    <img class="product-thumb" src="https://images.unsplash.com/photo-1604908177522-1d0b6b540a4a?auto=format&fit=crop&w=800&q=60" alt="{{ g.name }}">
+                                {% elif 'tomato' in name_lower or 'tomao' in name_lower or 'toamato' in name_lower %}
+                                    <img class="product-thumb" src="/media/products/tomato_4_IRYYffO.jpg" alt="{{ g.name }}">
+                                {% else %}
+                                    <img class="product-thumb" src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=800&q=60" alt="{{ g.name }}">
+                                {% endif %}
+                            {% endwith %}
+                        {% endif %}
+                    {% endwith %}
+                {% endif %}
+                <h3 style="margin:8px 0"><a href="{% url 'Grocery_detail' g.id %}" style="color:#fff;text-decoration:none">{{ g.name }}</a></h3>
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <strong>₹{{ g.price }}</strong>
+                    <form action="{% url 'add_to_cart' g.id %}" method="post" style="margin:0">{% csrf_token %}
+                        <button class="btn">Add</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    
+    <section class="card" style="margin-top:18px">
+        <h2>Products</h2>
+        <div class="grid" style="margin-top:12px">
+            {% for p in products %}
+            <div class="card">
+                {% if p.image %}
+                    <img class="product-thumb" src="{{ p.image.url }}" alt="{{ p.name }}">
+                {% else %}
+                    <img class="product-thumb" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=60" alt="{{ p.name }}">
+                {% endif %}
+                <h3 style="margin:8px 0"><a href="{% url 'product_detail' p.id %}" style="color:#fff;text-decoration:none">{{ p.name }}</a></h3>
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                    <strong>₹{{ p.price }}</strong>
+                    <form action="{% url 'add_to_cart' p.id %}" method="post" style="margin:0">{% csrf_token %}
+                        <button class="btn">Add</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}
+

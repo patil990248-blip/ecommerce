@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} - Grocery Store{% endblock %}
+
+{% block content %}
+    <div class="card" style="display:flex;gap:16px;align-items:flex-start">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width:320px;height:220px;object-fit:cover;border-radius:8px">
+        {% else %}
+            {% with name_lower=product.name|lower %}
+                {% if 'apple' in name_lower %}
+                    <img src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&w=1200&q=80" alt="{{ product.name }}" style="width:320px;height:220px;object-fit:cover;border-radius:8px">
+                {% elif 'banana' in name_lower %}
+                    <img src="https://images.unsplash.com/photo-1574226516831-e24e6f7a41d4?auto=format&fit=crop&w=1200&q=80" alt="{{ product.name }}" style="width:320px;height:220px;object-fit:cover;border-radius:8px">
+                {% elif 'bread' in name_lower or 'bakery' in name_lower %}
+                    <img src="https://images.unsplash.com/photo-1546549034-6b16f8b6f3cc?auto=format&fit=crop&w=1200&q=80" alt="{{ product.name }}" style="width:320px;height:220px;object-fit:cover;border-radius:8px">
+                {% elif 'tomato' in name_lower or 'tomao' in name_lower %}
+                    <img src="https://images.unsplash.com/photo-1612874748770-4b41a0d384e2?auto=format&fit=crop&w=1200&q=80" alt="{{ product.name }}" style="width:320px;height:220px;object-fit:cover;border-radius:8px">
+                {% else %}
+                    <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=1200&q=80" alt="{{ product.name }}" style="width:320px;height:220px;object-fit:cover;border-radius:8px">
+                {% endif %}
+            {% endwith %}
+        {% endif %}
+        <div>
+            <h2>{{ product.name }}</h2>
+            <p style="color:rgba(255,255,255,0.85)">{{ product.description }}</p>
+            <p><strong>Price: ₹{{ product.price }}</strong></p>
+            <div style="display:flex;gap:8px">
+                <form action="{% url 'add_to_cart' product.id %}" method="post">{% csrf_token %}
+                    <button class="btn">Add to Cart</button>
+                </form>
+                <form action="{% url 'Grocery_add_and_checkout' product.id %}" method="post">{% csrf_token %}
+                    <button class="btn">Order Now</button>
+                </form>
+            </div>
+            <p style="margin-top:12px"><a href="/">Back to home</a></p>
+        </div>
+    </div>
+{% endblock %}
+

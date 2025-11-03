@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Your Cart - Grocery Store{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h2>Your Cart</h2>
+        {% if cart %}
+            <div>
+                {% with total=0 %}
+                {% for key, item in cart.items %}
+                    <div class="cart-item">
+                        <div>{{ item.name }} <span class="muted">× {{ item.quantity }}</span></div>
+                        <div>₹{{ item.quantity|floatformat:0|add:'0'|floatformat }} × ₹{{ item.price }} = ₹{{ item.quantity|floatformat:0|add:'0'|floatformat }}</div>
+                    </div>
+                {% endfor %}
+                {% endwith %}
+            </div>
+            <form action="{% url 'checkout' %}" method="post">{% csrf_token %}
+                <button class="btn" type="submit">Checkout</button>
+            </form>
+        {% else %}
+            <p class="muted">Your cart is empty.</p>
+        {% endif %}
+        <p style="margin-top:12px"><a class="muted" href="/">Continue shopping</a></p>
+    </div>
+{% endblock %}

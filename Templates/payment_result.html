@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment - Grocery Store{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h2>Payment {{ transaction.status }}</h2>
+        <p>Order ID: {{ order.id }}</p>
+        <p>Transaction ID: {{ transaction.transaction_id }}</p>
+        <p><a class="btn" href="/">Back to shop</a></p>
+    </div>
+{% endblock %}
